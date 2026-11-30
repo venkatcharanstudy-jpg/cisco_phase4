@@ -1,0 +1,66 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Employee Directory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'employees/style.css' %}">
+    <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script defer src="{% static 'employees/app.js' %}"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand"><span class="brand-mark">P</span> People <span class="brand-divider">/</span> Directory</div>
+            <a class="top-link" href="/swagger/">API docs &rarr;</a>
+        </div>
+    </header>
+    <main>
+        <div class="breadcrumb">People <span>/</span> Directory</div>
+        <div class="page-heading">
+            <div><h1>Employee Directory</h1><p class="subtitle">A clear view of your team.</p></div>
+            <button class="button primary" id="add-button" type="button"><i data-lucide="plus"></i> Add employee</button>
+        </div>
+        <section class="summary" aria-label="Employee summary">
+            <div class="summary-icon"><i data-lucide="users-round"></i></div>
+            <div><div class="summary-label">Total employees</div><div class="summary-number" id="total">&mdash;</div></div>
+            <div class="session">In-memory session</div>
+        </section>
+        <section class="directory" aria-labelledby="directory-title">
+            <div class="section-heading">
+                <div><h2 id="directory-title">All employees</h2><p class="section-note" id="results-label">Your people, in one place.</p></div>
+                <label class="search"><i data-lucide="search"></i><input id="search" type="search" placeholder="Search employees" aria-label="Search employees"></label>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Employee</th><th>Designation</th><th>Age</th><th>Salary</th><th>Actions</th></tr></thead>
+                    <tbody id="employee-rows"></tbody>
+                </table>
+                <div class="empty" id="empty-state" role="status"><strong>Loading employees</strong></div>
+            </div>
+            <p class="notice" id="notice" role="status" aria-live="polite"></p>
+        </section>
+    </main>
+    <dialog id="employee-dialog" aria-labelledby="dialog-title">
+        <div class="dialog-header">
+            <div><h2 id="dialog-title">Add employee</h2><p>Employee details</p></div>
+            <button class="icon-button" id="close-dialog" type="button" title="Close" aria-label="Close"><i data-lucide="x"></i></button>
+        </div>
+        <form id="employee-form" class="dialog-body">
+            <div class="fields">
+                <label class="field">Employee ID<input name="id" type="number" min="0" step="1" required placeholder="e.g. 101"></label>
+                <label class="field">Age<input name="age" type="number" min="0" step="1" required placeholder="e.g. 30"></label>
+                <label class="field wide">Full name<input name="name" type="text" required maxlength="120" placeholder="e.g. Alex Morgan"></label>
+                <label class="field wide">Designation<input name="desig" type="text" required maxlength="120" placeholder="e.g. Software Engineer"></label>
+                <label class="field wide">Salary<input name="salary" type="number" min="0" step="any" required placeholder="e.g. 50000"></label>
+            </div>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <div class="dialog-actions"><button class="button secondary" id="cancel-dialog" type="button">Cancel</button><button class="button primary" id="save-button" type="submit">Save employee</button></div>
+        </form>
+    </dialog>
+</body>
+</html>
