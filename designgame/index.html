@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e8">
+  <title>Snake Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="wordmark" href="./" aria-label="Snake Club home"><span class="mark">S</span><span>SNAKE<br>CLUB<span class="wordmark-dot">.</span></span></a>
+      <span class="edition">THE CLASSIC GAME <span>/</span> 001</span>
+    </header>
+
+    <div class="game-layout">
+      <section class="game-intro" aria-labelledby="game-title">
+        <div class="eyebrow"><span></span> THE ARCADE IS OPEN</div>
+        <h1 id="game-title">A little<br>game of <em>snake.</em></h1>
+        <p class="subtitle">Good things come to those who grow.</p>
+        <div class="scoreboard" aria-label="Scores">
+          <div class="score"><span>SCORE</span><strong id="score">00</strong></div>
+          <div class="score"><span>PERSONAL BEST</span><strong id="best">00</strong></div>
+        </div>
+        <div class="game-actions">
+          <button class="action-button primary" id="play-button" type="button">Play game <span aria-hidden="true">&#8599;</span></button>
+          <button class="icon-button" id="restart-button" type="button" title="Restart game" aria-label="Restart game">&#8635;</button>
+        </div>
+        <div class="intro-bottom"><span class="asterisk">&#10035;</span><span>JUST ONE MORE ROUND.</span></div>
+      </section>
+
+      <section class="play-area" aria-label="Snake game">
+        <div class="board-top"><span>THE PLAYING FIELD</span><span><i></i> READY TO PLAY</span></div>
+        <div class="board-wrap" id="board-wrap">
+          <canvas id="board" width="600" height="600" aria-label="Snake game board"></canvas>
+          <div class="overlay" id="overlay">
+            <div class="overlay-content">
+              <span class="overlay-icon" aria-hidden="true">&#10035;</span>
+              <p class="overlay-kicker" id="overlay-kicker">WELCOME TO THE CLUB</p>
+              <h2 id="overlay-title">Ready to roll?</h2>
+              <button id="overlay-button" type="button">Let's play <span aria-hidden="true">&#8599;</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="board-bottom"><span>EST. FOR FUN</span><span>GROW WITH THE FLOW <b>&#10035;</b></span></div>
+        <div class="direction-pad" aria-label="Direction controls">
+          <button class="direction up" data-direction="up" type="button" aria-label="Move up">&#8593;</button>
+          <button class="direction left" data-direction="left" type="button" aria-label="Move left">&#8592;</button>
+          <button class="direction down" data-direction="down" type="button" aria-label="Move down">&#8595;</button>
+          <button class="direction right" data-direction="right" type="button" aria-label="Move right">&#8594;</button>
+        </div>
+      </section>
+    </div>
+    <footer><span>SNAKE CLUB &copy; 2026</span><span>TAKE IT EASY. PLAY A LITTLE.</span></footer>
+  </main>
+</body>
+</html>
