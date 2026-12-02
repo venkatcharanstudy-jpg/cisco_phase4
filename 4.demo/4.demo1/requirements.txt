@@ -1,0 +1,6 @@
+fastapi>=0.121
+uvicorn>=0.29
+pydantic>=2.6
+SQLAlchemy>=2,<3
+pytest>=8.0
+httpx>=0.27

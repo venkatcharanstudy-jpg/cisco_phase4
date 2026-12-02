@@ -66,3 +66,17 @@ npm run dev
 ```
 
 Open the Vite URL printed in the terminal (normally [http://localhost:5173](http://localhost:5173)). The Vite dev server proxies `/employees` and `/health` to FastAPI. The frontend uses Axios and validates employee IDs, names, age, salary, and designation before sending requests.
+
+Employee records and statistics are hidden initially. Click **Display all employees** to fetch and show them, and **Hide employees** to hide them again.
+
+### Proxy connection refused
+
+`ECONNREFUSED 127.0.0.1:8000` means the frontend cannot connect to the API. Keep Vite running and start the backend in a separate terminal from the project directory:
+
+```bash
+cd /home/venkave7615/Desktop/cisco/employee_management
+source .venv/bin/activate
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Verify [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health) returns `{"status":"ok"}`, then reload the frontend. If the API exits during startup, check its terminal output and confirm MySQL is running and the connection settings in `.env` are correct.

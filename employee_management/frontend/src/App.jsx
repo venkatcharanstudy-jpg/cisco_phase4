@@ -7,6 +7,7 @@ import {
   ChevronDown,
   CircleUserRound,
   Eye,
+  EyeOff,
   LoaderCircle,
   Pencil,
   Plus,
@@ -34,7 +35,7 @@ function apiErrorMessage(error) {
     if (typeof detail === "string") return detail;
     if (Array.isArray(detail)) return detail.map((item) => item.msg).join(" ");
   }
-  if (error.code === "ECONNABORTED" || !error.response) {
+  if (error.code === "ECONNABORTED" || !error.response || error.response.status >= 502 || (error.response.status === 500 && !error.response.data)) {
     return "Could not reach the API. Check that FastAPI is running on port 8000.";
   }
   return "The request could not be completed. Please try again.";
@@ -42,13 +43,14 @@ function apiErrorMessage(error) {
 
 function App() {
   const [employees, setEmployees] = useState([]);
+  const [showEmployees, setShowEmployees] = useState(false);
   const [query, setQuery] = useState("");
   const [sortBy, setSortBy] = useState("eid");
   const [sortDirection, setSortDirection] = useState("asc");
   const [panel, setPanel] = useState(null);
   const [activeEmployee, setActiveEmployee] = useState(EMPTY_EMPLOYEE);
   const [fieldErrors, setFieldErrors] = useState({});
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -58,10 +60,7 @@ function App() {
     setLoading(true);
     setError("");
     try {
-      const [employeeResponse] = await Promise.all([
-        api.get("/employees"),
-        api.get("/health"),
-      ]);
+      const employeeResponse = await api.get("/employees");
       setEmployees(employeeResponse.data);
       setApiOnline(true);
     } catch (requestError) {
@@ -73,7 +72,16 @@ function App() {
   }
 
   useEffect(() => {
-    loadEmployees();
+    let active = true;
+    api.get("/health").then(() => {
+      if (active) setApiOnline(true);
+    }).catch((requestError) => {
+      if (active) {
+        setApiOnline(false);
+        setError(apiErrorMessage(requestError));
+      }
+    });
+    return () => { active = false; };
   }, []);
 
   useEffect(() => {
@@ -168,7 +176,7 @@ function App() {
         setNotice(`Employee ${activeEmployee.eid} updated.`);
       }
       setPanel(null);
-      await loadEmployees();
+      if (showEmployees) await loadEmployees();
     } catch (requestError) {
       setError(apiErrorMessage(requestError));
     } finally {
@@ -244,7 +252,23 @@ function App() {
             <p className="page-subtitle">Manage your team, roles, and employee records.</p>
           </div>
           <div className="heading-actions">
-            {employees.length > 0 && (
+            <button
+              className="button button-quiet"
+              type="button"
+              aria-expanded={showEmployees}
+              aria-controls="employee-directory"
+              onClick={() => {
+                setShowEmployees(!showEmployees);
+                if (!showEmployees) {
+                  setQuery("");
+                  loadEmployees();
+                }
+              }}
+            >
+              {showEmployees ? <EyeOff size={16} /> : <Eye size={16} />}
+              {showEmployees ? "Hide employees" : "Display all employees"}
+            </button>
+            {showEmployees && employees.length > 0 && (
               <button className="button button-quiet button-danger" type="button" onClick={() => setPanel("deleteAll")}>
                 <Trash2 size={16} /> Delete all
               </button>
@@ -255,7 +279,7 @@ function App() {
           </div>
         </section>
 
-        <section className="metrics" aria-label="Employee statistics">
+        {showEmployees && <section className="metrics" aria-label="Employee statistics">
           <div className="metric">
             <span className="metric-icon metric-icon-green"><UsersRound size={17} /></span>
             <div><span className="metric-label">TEAM MEMBERS</span><strong>{loading ? "--" : employees.length}</strong></div>
@@ -269,7 +293,7 @@ function App() {
             <div><span className="metric-label">AVERAGE SALARY</span><strong>{loading ? "--" : money.format(averageSalary)}</strong></div>
           </div>
           <span className="metrics-note"><ShieldCheck size={15} /> Records sync with MySQL</span>
-        </section>
+        </section>}
 
         {error && (
           <div className="notice notice-error" role="alert">
@@ -284,7 +308,7 @@ function App() {
           </div>
         )}
 
-        <section className="directory-panel" aria-labelledby="directory-title">
+        {showEmployees && <section className="directory-panel" id="employee-directory" aria-labelledby="directory-title">
           <div className="directory-toolbar">
             <div className="directory-title-wrap">
               <h2 id="directory-title">All employees</h2>
@@ -354,7 +378,7 @@ function App() {
             <span>Showing <strong>{visibleEmployees.length}</strong> of <strong>{employees.length}</strong> employees</span>
             <button className="refresh-button" type="button" onClick={loadEmployees} disabled={loading}><ArrowDownUp size={14} /> Refresh list</button>
           </div>
-        </section>
+        </section>}
 
         <footer className="workspace-footer"><span>PEOPLE.DESK <span className="footer-separator">/</span> EMPLOYEE MANAGEMENT</span><span>FastAPI <span className="footer-separator">·</span> MySQL</span></footer>
       </main>
