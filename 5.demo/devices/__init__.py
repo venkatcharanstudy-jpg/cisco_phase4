@@ -1,0 +1,1 @@
+"""Network device inventory application."""
