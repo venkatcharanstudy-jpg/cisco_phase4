@@ -15,3 +15,6 @@
 2026-11-26 06:28:51 - WARNING - employee_app.services.employee_service - Duplicate email rejected: venkat@gmail.com
 2026-11-26 06:28:51 - INFO - employee_app.http - POST /employees -> 409 (1.59 ms)
 2026-11-26 06:29:54 - INFO - employee_app.http - GET /employees -> 200 (0.92 ms)
+2026-12-03 07:08:46 - INFO - employee_app.http - GET /docs -> 200 (0.36 ms)
+2026-12-03 07:08:46 - INFO - employee_app.http - GET /docs -> 200 (0.31 ms)
+2026-12-03 07:08:46 - INFO - employee_app.http - GET /openapi.json -> 200 (23.07 ms)
