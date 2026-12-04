@@ -1,0 +1,16 @@
+<section class="inventory" aria-label="Device inventory">
+  <form class="filters" method="get">
+    <label class="search-field"><span class="icon search"></span><span class="sr-only">Search devices</span><input type="search" name="q" value="{{ query }}" placeholder="Search devices, IPs, locations..." maxlength="100"></label>
+    <label><span class="sr-only">Device type</span><select name="device_type"><option value="">All device types</option>{% for value, label in device_types %}<option value="{{ value }}" {% if selected_type == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+    <label><span class="sr-only">Status</span><select name="status"><option value="">All statuses</option>{% for value, label in statuses %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+    <button class="button secondary" type="submit"><span class="icon list-filter"></span>Apply filters</button>
+    {% if filtered %}<a class="clear-link" href="{% if page == 'dashboard' %}{% url 'devices:dashboard' %}{% else %}{% url 'devices:list' %}{% endif %}">Clear</a>{% endif %}
+  </form>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable device records">
+    <table>
+      <thead><tr><th scope="col">DEVICE</th><th scope="col">DEVICE ID</th><th scope="col">TYPE</th><th scope="col">IP ADDRESS</th><th scope="col">STATUS</th><th scope="col">LOCATION</th><th scope="col">CREATED</th></tr></thead>
+      <tbody>{% for device in devices %}<tr><td class="name-cell"><span class="device-symbol {{ device.device_type|lower }}"><span class="icon {% if device.device_type == 'Router' %}router{% elif device.device_type == 'Switch' %}network{% else %}server{% endif %}"></span></span><span>{{ device.device_name }}</span></td><td class="identifier">{{ device.device_id }}</td><td><span class="type-badge {{ device.device_type|lower }}">{{ device.device_type }}</span></td><td class="ip-address">{{ device.ip_address }}</td><td><span class="status-badge {{ device.status|lower }}"><span class="status-dot {{ device.status|lower }}"></span>{{ device.status }}</span></td><td class="location-cell">{{ device.location }}</td><td class="created-cell">{{ device.created_at|date:'d M Y' }}</td></tr>{% empty %}<tr><td colspan="7"><div class="empty-state"><span class="icon server"></span><h3>{% if filtered %}No matching devices{% else %}No devices yet{% endif %}</h3><p>{% if filtered %}Try a different search or clear the filters.{% else %}Add a device in Django Admin to begin your inventory.{% endif %}</p><a class="button secondary" href="{% if filtered %}{% if page == 'dashboard' %}{% url 'devices:dashboard' %}{% else %}{% url 'devices:list' %}{% endif %}{% else %}{% url 'admin:devices_device_add' %}{% endif %}">{% if filtered %}Clear filters{% else %}Add Device{% endif %}</a></div></td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  <div class="table-footer"><span>{{ devices|length }} device{{ devices|length|pluralize }}{% if filtered %} matched{% else %} in inventory{% endif %}</span><span><span class="status-dot online"></span>Source: Django ORM</span></div>
+</section>

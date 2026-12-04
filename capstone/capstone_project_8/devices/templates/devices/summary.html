@@ -1,0 +1,6 @@
+<section class="metrics" aria-label="Network summary">
+  <article class="metric"><div class="metric-top"><span>Total devices</span><span class="metric-icon blue"><span class="icon server"></span></span></div><strong data-testid="total">{{ totals.total }}</strong><small>Across your network</small></article>
+  <article class="metric"><div class="metric-top"><span>Online</span><span class="metric-icon green"><span class="icon circle-check"></span></span></div><strong data-testid="online">{{ totals.online }}</strong><small><span class="status-dot online"></span>Available devices</small></article>
+  <article class="metric"><div class="metric-top"><span>Offline</span><span class="metric-icon red"><span class="icon circle-alert"></span></span></div><strong data-testid="offline">{{ totals.offline }}</strong><small><span class="status-dot offline"></span>Devices needing attention</small></article>
+  <article class="metric"><div class="metric-top"><span>Locations</span><span class="metric-icon amber"><span class="icon map-pin"></span></span></div><strong data-testid="locations">{{ totals.locations }}</strong><small>Connected locations</small></article>
+</section>

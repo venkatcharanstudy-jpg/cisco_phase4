@@ -1,0 +1,8 @@
+{% extends 'devices/base.html' %}
+{% block title %}Device Inventory{% endblock %}
+{% block heading %}Device inventory{% endblock %}
+{% block subtitle %}Every device. Every location. One clear view.{% endblock %}
+{% block content %}
+<div class="section-title"><div><h2>All devices <span class="count">{{ devices|length }}</span></h2><p>{% if filtered %}Showing results for your selected filters.{% else %}Browse and filter your network devices.{% endif %}</p></div><span class="read-only"><span class="icon shield-check"></span>Managed in Django Admin</span></div>
+{% include 'devices/inventory.html' %}
+{% endblock %}

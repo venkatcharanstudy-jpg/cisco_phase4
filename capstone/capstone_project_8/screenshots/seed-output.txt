@@ -1,0 +1,2 @@
+[32;1mCreated: 15 | Existing: 0 | Current total: 15[0m
+[32;1mCreated: 0 | Existing: 15 | Current total: 15[0m
